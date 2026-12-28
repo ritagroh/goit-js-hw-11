@@ -5,14 +5,15 @@ import 'glightbox/dist/css/glightbox.min.css';
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
 
-const lightbox = GLightbox({ selector: '.gallery a' });
+const lightbox = GLightbox({ selector: '.gallery-link' });
 
 export function createGallery(images) {
   const markup = images
     .map(image => {
       return `
       <li class="gallery-item">
-      <a class="gallery-link" href="${image.largeImageURL}">
+      <a class="gallery-link" href="${image.largeImageURL}" data-description="${image.tags}"
+      >
       <img
       class="gallery-image"
       src="${image.webformatURL}"

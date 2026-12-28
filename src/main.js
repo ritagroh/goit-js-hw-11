@@ -34,6 +34,12 @@ function handleSearch(event) {
 
       createGallery(data.hits);
     })
+    .catch(error => {
+      iziToast.error({
+        message: 'Something went wrong. Please try again!',
+        position: 'topRight',
+      });
+    })
     .finally(() => {
       hideLoader();
     });
