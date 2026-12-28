@@ -1,5 +1,40 @@
-// Тут пиши JavaScript свого домашнього завдання.
-// Додаткові модулі створюй поруч у src/ і імпортуй їх сюди:
-//   import { something } from './something.js';
+'use strict';
+import { getImagesByQuery } from './js/pixabay-api.js';
+import {
+  createGallery,
+  clearGallery,
+  showLoader,
+  hideLoader,
+} from './js/render-functions.js';
+import iziToast, { error } from 'izitoast';
+import 'izitoast/dist/css/iziToast.min.css';
 
-console.log('Шаблон готовий. Можна писати код 🚀');
+const form = document.querySelector('.form');
+
+form.addEventListener('submit', handleSearch);
+
+function handleSearch(event) {
+  event.preventDefault();
+  const query = event.target.elements['search-text'].value.trim();
+  if (query === '') {
+    return;
+  }
+  clearGallery();
+  showLoader();
+  getImagesByQuery(query)
+    .then(data => {
+      if (data.hits.length === 0) {
+        iziToast.error({
+          message:
+            'Sorry, there are no images matching your search query. Please try again!',
+          position: 'topRight',
+        });
+        return;
+      }
+
+      createGallery(data.hits);
+    })
+    .finally(() => {
+      hideLoader();
+    });
+}
